@@ -1,0 +1,18 @@
+# Environment & secrets
+.env
+backend/.env
+
+# Python
+__pycache__/
+*.py[cod]
+backend/.venv/
+.pytest_cache/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Generated index cache
+data/.index_cache.json
+data/uploads/

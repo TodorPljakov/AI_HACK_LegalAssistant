@@ -4,6 +4,7 @@ from pathlib import Path
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 from .config import settings
 from .ingest import SUPPORTED_EXTENSIONS, ingest_directories
@@ -188,3 +189,8 @@ async def upload_law_file(file: UploadFile = File(...)) -> IngestResponse:
     content = await file.read()
     target.write_bytes(content)
     return state.reload_corpus()
+
+
+frontend_dist = Path(__file__).resolve().parents[2] / "frontend" / "dist"
+if frontend_dist.is_dir():
+    app.mount("/", StaticFiles(directory=frontend_dist, html=True), name="frontend")

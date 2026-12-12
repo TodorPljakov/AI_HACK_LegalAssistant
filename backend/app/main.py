@@ -79,6 +79,7 @@ def _group_laws() -> dict[str, list[LegalChunk]]:
 
 
 @app.get("/api/health", response_model=HealthResponse)
+@app.get("/health", response_model=HealthResponse)
 def health() -> HealthResponse:
     grouped = _group_laws()
     categories = sorted({c.category for c in state.chunks})
@@ -96,6 +97,7 @@ def health() -> HealthResponse:
 
 
 @app.get("/api/laws", response_model=list[LawSummary])
+@app.get("/laws", response_model=list[LawSummary])
 def list_laws(category: str | None = None, q: str | None = None) -> list[LawSummary]:
     grouped = _group_laws()
     summaries: list[LawSummary] = []
@@ -125,6 +127,7 @@ def list_laws(category: str | None = None, q: str | None = None) -> list[LawSumm
 
 
 @app.get("/api/laws/{law_id}", response_model=LawDetail)
+@app.get("/laws/{law_id}", response_model=LawDetail)
 def get_law(law_id: str) -> LawDetail:
     grouped = _group_laws()
     items = grouped.get(law_id)
@@ -153,6 +156,7 @@ def get_law(law_id: str) -> LawDetail:
 
 
 @app.post("/api/chat", response_model=ChatResponse)
+@app.post("/chat", response_model=ChatResponse)
 def chat(req: ChatRequest) -> ChatResponse:
     return state.rag.answer_question(
         question=req.question.strip(),
@@ -163,11 +167,13 @@ def chat(req: ChatRequest) -> ChatResponse:
 
 
 @app.post("/api/ingest", response_model=IngestResponse)
+@app.post("/ingest", response_model=IngestResponse)
 def reindex() -> IngestResponse:
     return state.reload_corpus()
 
 
 @app.post("/api/upload", response_model=IngestResponse)
+@app.post("/upload", response_model=IngestResponse)
 async def upload_law_file(file: UploadFile = File(...)) -> IngestResponse:
     filename = Path(file.filename or "law.txt").name
     ext = Path(filename).suffix.lower()

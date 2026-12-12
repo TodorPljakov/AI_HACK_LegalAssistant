@@ -91,17 +91,19 @@ def test_api_health_laws_and_citizen_chat():
 
     health = client.get("/api/health")
     assert health.status_code == 200
+    assert client.get("/health").status_code == 200
     health_data = health.json()
     assert health_data["indexed_laws"] >= 4
     assert health_data["indexed_chunks"] >= 5000
 
     laws = client.get("/api/laws")
     assert laws.status_code == 200
+    assert client.get("/laws").status_code == 200
     assert len(laws.json()) >= 4
 
     # Citizen-jargon query: "газдата сака да ме избрка од станот"
     chat_resp = client.post(
-        "/api/chat",
+        "/chat",
         json={"question": "Газдата сака да ме избрка од станот, колкав отказен рок имам?"},
     )
     assert chat_resp.status_code == 200

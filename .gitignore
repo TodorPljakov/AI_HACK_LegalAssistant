@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Secrets & local config
+.env
+
+# Large raw downloads or generated indexes (keep sample/starter files tracked if desired)
+evaluation/results/*.json
+!evaluation/results/.gitkeep
+data/processed/*.npy
+data/processed/*.embeddings.json.gz

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="mk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Правен советник — VEZILKA</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+    <div class="layout">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">⚖</div>
+          <div>
+            <p class="eyebrow">VEZILKA • Македонски правен асистент</p>
+            <h1>Правен советник</h1>
+            <p class="subtitle">Опишете ја вашата ситуација на едноставен јазик. Ќе добиете проценка, практични чекори и релевантни законски одредби.</p>
+          </div>
+        </div>
+        <div id="status-pill" class="status-pill">Се вчитува...</div>
+      </header>
+
+      <div class="notice warning-notice">
+        <span class="notice-icon">!</span>
+        <div>
+          <strong>Важно:</strong> Овој совет е автоматски генериран и <strong>не е замена за професионален правен совет од адвокат</strong>. Користете го како информативна насока и проверете со надлежен стручен/правен орган.
+        </div>
+      </div>
+
+      <div class="mode-bar" role="tablist" aria-label="Режим на работа">
+        <button type="button" class="mode-btn active" data-mode="assess">
+          <span class="mode-title">Анализа на ситуација</span>
+          <span class="mode-desc">Совет, чекори и правна основа</span>
+        </button>
+        <button type="button" class="mode-btn" data-mode="qa">
+          <span class="mode-title">Правно прашање</span>
+          <span class="mode-desc">Краток одговор со цитати</span>
+        </button>
+      </div>
+
+      <section id="examples-assess" class="examples">
+        <span class="examples-label">Примери:</span>
+        <button type="button" class="chip" data-mode="assess" data-q="Работодавецот не ми ја исплати платата два месеци и ми се заканува со отказ. Што да правам?">Неплатена плата / отказ</button>
+        <button type="button" class="chip" data-mode="assess" data-q="Полицијата ме сопре и ми измери алкохол во крвта, ми го одземаа возачкото. Кои се моите права и следни чекори?">Алкохолизирано возење</button>
+        <button type="button" class="chip" data-mode="assess" data-q="Купив производ што е расипан, а продавачот одбива да го замени или врати пари. Како да постапам?">Дефектен производ</button>
+      </section>
+
+      <section id="examples-qa" class="examples hidden">
+        <span class="examples-label">Примери:</span>
+        <button type="button" class="chip" data-mode="qa" data-q="Кои права ги има работникот при отказ поради деловни причини?">Отказ поради деловни причини</button>
+        <button type="button" class="chip" data-mode="qa" data-q="Колкав е законскиот минимум на платен годишен одмор?">Платен годишен одмор</button>
+        <button type="button" class="chip" data-mode="qa" data-q="Каква е казната за кражба според Кривичниот законик?">Казна за кражба</button>
+      </section>
+
+      <main id="chat-log" class="chat-log">
+        <div class="empty-state">
+          <div class="empty-icon">💬</div>
+          <h2>Како можам да помогнам?</h2>
+          <p>Опишете ја ситуацијата со детали: што се случило, кога, каде, кои се вклучени и дали имате документи. Одговорот ќе биде заснован на вчитаните македонски и ЕУ закони.</p>
+        </div>
+      </main>
+
+      <form id="ask-form" class="ask-form">
+        <div class="input-wrap">
+          <label class="input-label" for="question-input">Вашата ситуација или прашање</label>
+          <textarea
+            id="question-input"
+            rows="3"
+            placeholder="На пр.: Мојот работодавач не ми ја исплати платата 2 месеци..."
+            required
+          ></textarea>
+          <div class="input-hint">Совет: вклучете датуми, документи и важни факти за попрецизна проценка.</div>
+        </div>
+        <button id="submit-btn" type="submit">
+          <span class="btn-text">Добиј проценка</span>
+        </button>
+      </form>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

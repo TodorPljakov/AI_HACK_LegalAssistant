@@ -1,0 +1,58 @@
+[
+  {
+    "id": "q01",
+    "question": "Што предвидува законот за возење под дејство на алкохол?",
+    "expected_law_id": "traffic_safety_law",
+    "expected_article": "228",
+    "expected_paragraph": "1",
+    "notes": "Traffic Safety Law: prohibition on driving under the influence of alcohol"
+  },
+  {
+    "id": "q02",
+    "question": "Колку долго може да трае пробната работа?",
+    "expected_law_id": "labor_law",
+    "expected_article": "60",
+    "expected_paragraph": "2",
+    "notes": "Labor Law: probation work duration"
+  },
+  {
+    "id": "q03",
+    "question": "Колку дена е минималниот платен годишен одмор?",
+    "expected_law_id": "labor_law",
+    "expected_article": "137",
+    "expected_paragraph": "1",
+    "notes": "Labor Law: standard minimum paid annual leave"
+  },
+  {
+    "id": "q04",
+    "question": "Колку е отказниот рок ако работникот даде отказ?",
+    "expected_law_id": "labor_law",
+    "expected_article": "88",
+    "expected_paragraph": "1",
+    "notes": "Labor Law: employee resignation notice period"
+  },
+  {
+    "id": "q05",
+    "question": "Која е казната за кражба според Кривичниот законик?",
+    "expected_law_id": "criminal_code",
+    "expected_article": "235",
+    "expected_paragraph": null,
+    "notes": "Criminal Code: theft provisions (Art. 235-236)"
+  },
+  {
+    "id": "q06",
+    "question": "Кои се правата на потрошувачот при недостаток на производ?",
+    "expected_law_id": "consumer_protection_law",
+    "expected_article": "105",
+    "expected_paragraph": null,
+    "notes": "Consumer Protection Law: remedies for non-conforming goods"
+  },
+  {
+    "id": "q07",
+    "question": "Како се регулира данокот на криптовалути во Северна Македонија?",
+    "expected_law_id": null,
+    "expected_article": null,
+    "expected_paragraph": null,
+    "notes": "Negative test: tax/crypto law not in corpus; must return insufficient_evidence"
+  }
+]

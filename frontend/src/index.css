@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body {
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background-color: #ffffff;
+    color: #09090b;
+  }
+
+  ::selection {
+    background-color: #bae6fd;
+    color: #09090b;
+  }
+}

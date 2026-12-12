@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MacedonianLegalChunk",
+  "description": "Agreed document chunk schema shared between ingestion (Person 2) and RAG backend (Person 1).",
+  "type": "object",
+  "required": [
+    "law_id",
+    "law_title",
+    "article",
+    "paragraph",
+    "text",
+    "source",
+    "valid_from",
+    "valid_until"
+  ],
+  "properties": {
+    "chunk_id": {
+      "type": "string",
+      "description": "Unique deterministic ID, e.g. labor_law__art_100__par_2"
+    },
+    "law_id": {
+      "type": "string",
+      "description": "Stable slug identifier for the law, e.g. labor_law"
+    },
+    "law_title": {
+      "type": "string",
+      "description": "Official Macedonian title, e.g. Закон за работните односи"
+    },
+    "article": {
+      "type": "string",
+      "description": "Article number (Член), e.g. '100' or '100-а'"
+    },
+    "paragraph": {
+      "type": ["string", "null"],
+      "description": "Paragraph number (став), e.g. '2', or null if unnumbered/whole article"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Verbatim legal text of the article/paragraph"
+    },
+    "source": {
+      "type": "string",
+      "description": "Source database or publication, e.g. 'Службен весник' or 'LDBIS'"
+    },
+    "version": {
+      "type": "string",
+      "enum": ["consolidated", "original", "amendment"],
+      "default": "consolidated"
+    },
+    "publication_date": {
+      "type": ["string", "null"],
+      "description": "ISO date YYYY-MM-DD of publication in Official Gazette"
+    },
+    "valid_from": {
+      "type": ["string", "null"],
+      "description": "ISO date YYYY-MM-DD when this version became effective"
+    },
+    "valid_until": {
+      "type": ["string", "null"],
+      "description": "ISO date YYYY-MM-DD when superseded, or null if currently in force"
+    },
+    "source_url": {
+      "type": ["string", "null"],
+      "description": "URL where the document was obtained"
+    }
+  },
+  "additionalProperties": true
+}

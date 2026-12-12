@@ -1,0 +1,46 @@
+[
+  {
+    "file": "traffic_safety_law.pdf",
+    "law_id": "traffic_safety_law",
+    "law_title": "Закон за безбедност на сообраќајот на патиштата",
+    "source": "LDBIS / Службен весник на РМ, бр. 169 (Изворен текст)",
+    "version": "original",
+    "publication_date": "2015-09-30",
+    "valid_from": "2015-10-08",
+    "valid_until": null,
+    "source_url": "https://ldbis.pravda.gov.mk/PregledNaZakon.aspx?id=38823"
+  },
+  {
+    "file": "labor_law.pdf",
+    "law_id": "labor_law",
+    "law_title": "Закон за работните односи (Пречистен текст)",
+    "source": "LDBIS / Службен весник на РМ, бр. 167 (Пречистена верзија)",
+    "version": "consolidated",
+    "publication_date": "2015-09-28",
+    "valid_from": "2015-07-31",
+    "valid_until": null,
+    "source_url": "https://ldbis.pravda.gov.mk/PregledNaZakon.aspx?id=38791"
+  },
+  {
+    "file": "criminal_code.pdf",
+    "law_id": "criminal_code",
+    "law_title": "Кривичен законик",
+    "source": "LDBIS / Службен весник на РМ, бр. 37 (Изворен текст)",
+    "version": "original",
+    "publication_date": "1996-07-29",
+    "valid_from": "1996-11-01",
+    "valid_until": null,
+    "source_url": "https://ldbis.pravda.gov.mk/PregledNaZakon.aspx?id=4312"
+  },
+  {
+    "file": "consumer_protection_law.pdf",
+    "law_id": "consumer_protection_law",
+    "law_title": "Закон за заштита на потрошувачите",
+    "source": "LDBIS / Службен весник на РСМ, бр. 236 (Изворен текст)",
+    "version": "original",
+    "publication_date": "2022-11-07",
+    "valid_from": "2022-11-15",
+    "valid_until": null,
+    "source_url": "https://ldbis.pravda.gov.mk/PregledNaZakon.aspx?id=61041"
+  }
+]

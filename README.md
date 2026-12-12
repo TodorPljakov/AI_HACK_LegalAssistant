@@ -100,3 +100,23 @@ LegalAssistantCombined/
 │   └── uploads/             # прикачени документи преку UI
 └── README.md
 ```
+
+## Поставување на RepoRun
+
+Коренскиот `docker-compose.yml` ги гради FastAPI backend-от и production
+frontend-от со Vite/Nginx. Nginx ја сервира апликацијата на портата `3000` и
+ги препраќа барањата кон `/api` до внатрешниот `api` сервис. Во `stack.yml`
+преку тимски достапен RepoRun endpoint се изложува само frontend-от.
+
+1. Поврзете го репозиториумот со RepoRun stack-от на вашиот тим преку SSH
+   deploy key и изберете ја гранката за поставување.
+2. Во **Environment** поставките на stack-от додајте `LITELLM_API_KEY` со
+   тимскиот клуч. По потреба поставете `LLM_MODEL` на доделениот chat модел,
+   или `LITELLM_BASE_URL` / `EMBEDDING_MODEL` за промена на стандардните
+   вредности. Не зачувувајте credentials во репозиториумот.
+3. Валидирајте и поставете го stack-от. Compose сервисите заедно бараат
+   `1.75` CPU и `1792m` меморија, во рамките на квотата на `ajhak`.
+
+Прикачените датотеки и embedding индексот се чуваат во `.stack-data/`, кој е
+исклучен од Git и RepoRun го зачувува при повторно поставување. Правниот
+корпус е вклучен во backend image од `data/legal_corpus/`.

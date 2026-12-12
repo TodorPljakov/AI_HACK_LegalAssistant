@@ -16,3 +16,4 @@ frontend/.vite/
 # Generated index cache
 data/.index_cache.json
 data/uploads/
+.stack-data/
